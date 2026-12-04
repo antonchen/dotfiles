@@ -39,8 +39,8 @@ if command -v fnm >/dev/null 2>&1; then
 fi
 
 # rust
-export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
-export RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
+export RUSTUP_DIST_SERVER="https://rsproxy.cn"
+export RUSTUP_UPDATE_ROOT="https://rsproxy.cn/rustup"
 export RUSTUP_HOME="$HOME/sdk/rust/rustup"
 export CARGO_HOME="$HOME/sdk/rust/cargo"
 
