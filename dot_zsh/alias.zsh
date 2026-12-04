@@ -1,7 +1,7 @@
 #!/bin/zsh
 # File: alias.zsh
 # Version: 0.1
-# Last Modified: 2026-10-31 18:30:43
+# Last Modified: 2026-11-29 10:05:57
 # Author: Anton Chen
 # Email: contact@antonchen.com
 
@@ -38,6 +38,28 @@ alias -s zip='unzip'
 if ! command -v dig > /dev/null 2>&1 && command -v drill > /dev/null 2>&1; then
     alias dig="drill"
 fi
+
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  :
+elif [[ -n "$WAYLAND_DISPLAY" ]] && command -v wl-copy &> /dev/null; then
+  # Wayland 桌面环境
+  alias pbcopy='wl-copy'
+  alias pbpaste='wl-paste'
+elif [[ -n "$DISPLAY" ]] && command -v xclip &> /dev/null; then
+  # X11 桌面环境（优先 xclip）
+  # Detach xclip's background process from the terminal output.
+  alias pbcopy='xclip -selection clipboard >/dev/null 2>&1'
+  alias pbpaste='xclip -selection clipboard -o'
+elif [[ -n "$DISPLAY" ]] && command -v xsel &> /dev/null; then
+  # X11 桌面环境（备选 xsel）
+  alias pbcopy='xsel --clipboard --input'
+  alias pbpaste='xsel --clipboard --output'
+elif command -v clip.exe &> /dev/null; then
+  # WSL 环境
+  alias pbcopy='clip.exe'
+  alias pbpaste='powershell.exe -NoProfile -Command Get-Clipboard'
+fi
+
 
 # 路径别名
 # 进入相应的路径时只要 cd ~xxx
