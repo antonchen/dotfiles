@@ -51,7 +51,7 @@ bspc rule -a thunderbird-default desktop='^4'
 bspc rule -a org.remmina.Remmina desktop='^5'
 bspc rule -a TelegramDesktop desktop='^6' border=off
 bspc rule -a wechat desktop='^6' border=off
-bspc rule -a QQ desktop='^6' border=off
+bspc rule -a QQ desktop='^6' border=off layer=normal
 bspc rule -a mpv desktop='^7' follow=on
 bspc rule -a vlc desktop='^7' follow=on
 bspc rule -a yesplaymusic desktop='^8' follow=on
