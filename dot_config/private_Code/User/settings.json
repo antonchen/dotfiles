@@ -70,22 +70,8 @@
             "source.organizeImports": "explicit"
         }
     },
-    "gopls": {
-        "ui.completion.usePlaceholders": true,
-        "staticcheck": true,
-        "analyses": {
-            "ST1000": false // 禁用 "at least one file in a package should have a package comment"
-        }
-    },
     "update.showReleaseNotes": false,
     "github.copilot.nextEditSuggestions.enabled": false,
-    "[python]": {
-        "diffEditor.ignoreTrimWhitespace": false,
-        "editor.defaultColorDecorators": "never",
-        "editor.formatOnType": true,
-        "editor.wordBasedSuggestions": "off"
-    },
-    "python.defaultInterpreterPath": "/bin/python",
     "workbench.secondarySideBar.defaultVisibility": "hidden",
     "explorer.confirmDelete": false,
     "workbench.browser.showInTitleBar": false,
@@ -94,5 +80,14 @@
     "workbench.editor.enablePreview": false,
     "markdown-preview-github-styles.darkTheme": "light_high_contrast",
     "markdown-mermaid.lightModeTheme": "default",
-    "markdown-mermaid.darkModeTheme": "dark"
+    "markdown-mermaid.darkModeTheme": "dark",
+    "[python]": {
+
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.defaultColorDecorators": "never",
+        "editor.formatOnType": true,
+        "editor.wordBasedSuggestions": "off"
+    },
+    "python.defaultInterpreterPath": "/home/anton/sdk/pyenv/shims/python",
+    "python.terminal.activateEnvironment": true
 }
